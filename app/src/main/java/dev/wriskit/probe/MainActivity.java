@@ -37,6 +37,7 @@ public final class MainActivity extends Activity implements Probe.Status {
         Ui.button(this, root, "③ 进度卡 type=3 65%", v -> send(3, 65, 0, "进度卡"));
         Ui.button(this, root, "④ 循环 5%→100%", v -> Probe.loop(this, nm, this));
         Ui.button(this, root, "⑤ 结束 operation=2", v -> Probe.finish(this, nm, this));
+        Ui.button(this, root, "⑦ Android16 promoted 常驻", v -> promoted());
         Ui.button(this, root, "⑥ 自检状态", v -> show(SelfCheck.report(this)));
 
         status = Ui.text(this, "等待操作…", 13);
@@ -69,11 +70,19 @@ public final class MainActivity extends Activity implements Probe.Status {
         else if ("progress".equals(mode)) send(3, 65, 0, "adb-进度卡");
         else if ("loop".equals(mode)) Probe.loop(this, nm, this);
         else if ("cancel".equals(mode)) Probe.finish(this, nm, this);
+        else if ("promoted".equals(mode)) promoted();
         else if ("check".equals(mode)) show(SelfCheck.report(this));
     }
 
     private void send(int liveType, int progress, int op, String label) {
         Probe.send(this, nm, this, liveType, progress, op, label);
+    }
+
+    /** ⑦ Android 16 原生 promoted 常驻通知（不带任何华为私有 extras） */
+    private void promoted() {
+        boolean ok = LiveCard.postPromoted(this, nm, 65);
+        show(ok ? "已发 promoted 常驻通知（FLAG 已设置）→ 看手表"
+                : "该设备/系统没有 FLAG_PROMOTED_ONGOING，或权限未授予");
     }
 
     @Override

@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Android 16+ 的「推广常驻通知 / Live Updates」需要这个权限 -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
 
     <!-- 否则 getPackageInfo("com.huawei.health") 在 Android 11+ 查不到，自检会误报“未安装” -->
     <queries>
