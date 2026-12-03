@@ -31,13 +31,13 @@ public final class MainActivity extends Activity implements Probe.Status {
         root.setPadding(pad, pad, pad, pad);
 
         root.addView(Ui.text(this, "实况窗协议探针", 20));
-        root.addView(Ui.text(this, "先允许通知，并在运动健康里允许本应用推送", 13));
 
         Ui.button(this, root, "① 对照组 普通通知", v -> send(-1, -1, 0, "对照组"));
         Ui.button(this, root, "② 文本卡 type=1", v -> send(1, -1, 0, "文本卡"));
         Ui.button(this, root, "③ 进度卡 type=3 65%", v -> send(3, 65, 0, "进度卡"));
         Ui.button(this, root, "④ 循环 5%→100%", v -> Probe.loop(this, nm, this));
         Ui.button(this, root, "⑤ 结束 operation=2", v -> Probe.finish(this, nm, this));
+        Ui.button(this, root, "⑥ 自检状态", v -> show(SelfCheck.report(this)));
 
         status = Ui.text(this, "等待操作…", 13);
         status.setPadding(0, pad, 0, 0);
@@ -69,6 +69,7 @@ public final class MainActivity extends Activity implements Probe.Status {
         else if ("progress".equals(mode)) send(3, 65, 0, "adb-进度卡");
         else if ("loop".equals(mode)) Probe.loop(this, nm, this);
         else if ("cancel".equals(mode)) Probe.finish(this, nm, this);
+        else if ("check".equals(mode)) show(SelfCheck.report(this));
     }
 
     private void send(int liveType, int progress, int op, String label) {
