@@ -1,7 +1,7 @@
 name: Build APK
 
-# 照抄 CaffeineTracker 里已经验证可用的构建配方：
-# setup-android 装 SDK → 用 runner 自带 gradle 生成 wrapper → ./gradlew assembleDebug
+# 不装 android-actions/setup-android：ubuntu-latest 已预装 Android SDK 且许可已接受，
+# 而 setup-android@v3 会去装已被移除的 "tools" 包，导致 sdkmanager exit 1。
 on:
   push:
     branches: [ master, main ]
@@ -20,12 +20,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Show SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms" || true
 
       - name: Generate gradlew
-        run: |
-          gradle wrapper --gradle-version=8.9
+        run: gradle wrapper --gradle-version=8.9
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
