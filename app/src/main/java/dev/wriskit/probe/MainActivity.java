@@ -78,11 +78,9 @@ public final class MainActivity extends Activity implements Probe.Status {
         Probe.send(this, nm, this, liveType, progress, op, label);
     }
 
-    /** ⑦ Android 16 原生 promoted 常驻通知（不带任何华为私有 extras） */
+    /** ⑦ Android 16 原生 promoted 常驻（请求式 API，不带任何华为私有 extras） */
     private void promoted() {
-        boolean ok = LiveCard.postPromoted(this, nm, 65);
-        show(ok ? "已发 promoted 常驻通知（FLAG 已设置）→ 看手表"
-                : "该设备/系统没有 FLAG_PROMOTED_ONGOING，或权限未授予");
+        show(Promoted.post(this, nm, 65));
     }
 
     @Override
