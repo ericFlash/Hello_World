@@ -3,6 +3,11 @@
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- 否则 getPackageInfo("com.huawei.health") 在 Android 11+ 查不到，自检会误报“未安装” -->
+    <queries>
+        <package android:name="com.huawei.health" />
+    </queries>
+
     <application
         android:allowBackup="false"
         android:label="实况窗探针"
